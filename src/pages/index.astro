@@ -1,0 +1,50 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Navbar from "../components/Navbar.astro";
+import Hero from "../components/Hero.astro";
+import ServicesBento from "../components/ServicesBento.astro";
+import TeamEditorial from "../components/TeamEditorial.astro";
+import ProcessSection from "../components/ProcessSection.astro";
+import FAQSection from "../components/FAQSection.astro";
+import ContactSection from "../components/ContactSection.astro";
+import Footer from "../components/Footer.astro";
+---
+
+<BaseLayout
+  title="Ochtagram — Software Engineering | Custom Development, Cloud, AI & Cybersecurity"
+  description="Ochtagram builds the software that powers your growth. Custom development, cloud infrastructure, AI/ML, cybersecurity, mobile apps, and more. Full-service software engineering."
+>
+  <Navbar />
+  <Hero />
+  <ServicesBento />
+  <TeamEditorial />
+  <ProcessSection />
+  <FAQSection />
+  <ContactSection />
+  <Footer />
+
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": "https://ochtagram.com/#organization",
+    "name": "Ochtagram",
+    "url": "https://ochtagram.com",
+    "description": "Full-service software engineering: custom development, cloud, AI/ML, cybersecurity, mobile, DevOps, data, UI/UX, and API integration.",
+    "logo": { "@type": "ImageObject", "url": "https://ochtagram.com/favicon.svg" },
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "telephone": "+1-234-567-890",
+      "contactType": "sales",
+      "email": "hello@ochtagram.com"
+    },
+    "founders": [
+      { "@type": "Person", "name": "Khalid Girma", "jobTitle": "Chief Executive Officer" },
+      { "@type": "Person", "name": "Abdulmenan Mohammedthani", "jobTitle": "Chief Technology Officer" }
+    ],
+    "sameAs": [
+      "https://linkedin.com/company/ochtagram",
+      "https://github.com/ochtagram",
+      "https://twitter.com/ochtagram"
+    ]
+  })} />
+</BaseLayout>

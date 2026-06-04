@@ -1,0 +1,104 @@
+@import "tailwindcss";
+@plugin "daisyui";
+
+@theme {
+  --font-sans: "Inter", sans-serif;
+
+  --color-navy-50: #eef2ff;
+  --color-navy-100: #e0e7ff;
+  --color-navy-200: #c7d2fe;
+  --color-navy-300: #a5b4fc;
+  --color-navy-400: #818cf8;
+  --color-navy-500: #6366f1;
+  --color-navy-600: #4f46e5;
+  --color-navy-700: #4338ca;
+  --color-navy-800: #0B1D3A;
+  --color-navy-900: #0a1630;
+  --color-navy-950: #060f21;
+
+  --color-coral-50: #fff0ef;
+  --color-coral-100: #ffe3e0;
+  --color-coral-200: #ffcbc5;
+  --color-coral-300: #ffa69d;
+  --color-coral-400: #ff7a6b;
+  --color-coral-500: #FF6B5B;
+  --color-coral-600: #e84a3a;
+  --color-coral-700: #c33728;
+  --color-coral-800: #a12f22;
+  --color-coral-900: #852d22;
+  --color-coral-950: #49130d;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-white);
+    color: var(--color-navy-950);
+    line-height: 1.6;
+  }
+}
+
+@layer utilities {
+  .bento-card {
+    @apply rounded-2xl border border-gray-100 overflow-hidden transition-all duration-500;
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .reveal {
+        opacity: 0;
+        transform: translateY(24px);
+        animation: fade-up linear both;
+        animation-timeline: view();
+        animation-range: cover 0% cover 30%;
+      }
+
+      .reveal-fast {
+        opacity: 0;
+        transform: translateY(16px);
+        animation: fade-up linear both;
+        animation-timeline: view();
+        animation-range: cover 0% cover 15%;
+      }
+
+      .reveal-right {
+        opacity: 0;
+        transform: translateX(-24px);
+        animation: fade-right linear both;
+        animation-timeline: view();
+        animation-range: cover 0% cover 30%;
+      }
+    }
+  }
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fade-right {
+    from {
+      opacity: 0;
+      transform: translateX(-24px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+}

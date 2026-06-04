@@ -1,0 +1,46 @@
+---
+interface Step {
+  number: string;
+  title: string;
+  description: string;
+}
+
+const steps: Step[] = [
+  { number: "01", title: "Discovery", description: "We learn your business, your users, and your constraints before writing a line of code." },
+  { number: "02", title: "Architecture", description: "System design, tech selection, and roadmap — built for scale from day one." },
+  { number: "03", title: "Build", description: "Agile sprints, continuous delivery, and transparent progress every step of the way." },
+  { number: "04", title: "Launch", description: "Staged rollouts, load testing, and monitoring ensure a smooth go-live." },
+  { number: "05", title: "Evolve", description: "Ongoing optimization, feature development, and 24/7 support as you grow." },
+];
+---
+
+<section id="work" class="bg-navy-50 py-28 md:py-36">
+  <div class="max-w-7xl mx-auto px-6 lg:px-8">
+    <div class="max-w-3xl mb-20 reveal">
+      <p class="text-navy-800/40 text-sm tracking-[0.2em] uppercase font-medium mb-4">Process</p>
+      <h2 class="text-4xl md:text-5xl font-bold text-navy-950 tracking-tight leading-[1.1]">
+        How we<br />
+        <span class="text-navy-800/40">bring ideas to life</span>
+      </h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-5 gap-8 lg:gap-6 relative">
+      <div class="hidden md:block absolute top-12 left-[10%] right-[10%] h-px bg-navy-200">
+        <div class="h-full w-0 bg-coral-500 transition-all duration-1000"></div>
+      </div>
+
+      {steps.map((step, index) => (
+        <div class="reveal" style={`animation-delay: ${index * 0.1}s`}>
+          <div class="hidden md:flex w-10 h-10 bg-coral-500 rounded-full items-center justify-center text-white text-sm font-bold mb-8 mx-auto shadow-lg shadow-coral-500/20">
+            {step.number}
+          </div>
+          <div class="md:text-center">
+            <span class="text-coral-500 text-xs tracking-[0.15em] uppercase font-semibold md:hidden">Step {step.number}</span>
+            <h3 class="text-lg font-bold text-navy-950 mt-2 md:mt-0 mb-3">{step.title}</h3>
+            <p class="text-navy-800/60 text-sm leading-relaxed">{step.description}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

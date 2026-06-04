@@ -1,0 +1,15 @@
+{
+    "keep": {
+        "days": true,
+        "amount": 14
+    },
+    "auditLog": "C:\\Users\\hp\\ALL_PROJECTS\\Ochtagram\\company-website\\logs\\.2aacb8fb56429c923aa7bd0f381d7d56e00deaa4-audit.json",
+    "files": [
+        {
+            "date": 1780575923455,
+            "name": "C:\\Users\\hp\\ALL_PROJECTS\\Ochtagram\\company-website\\logs\\mcp-puppeteer-2026-06-04.log",
+            "hash": "c3ac7abd89a8f8b3b04d9a41fd419cef3bda9a2cf60e1ab7d9b2c540df3c58a2"
+        }
+    ],
+    "hashType": "sha256"
+}

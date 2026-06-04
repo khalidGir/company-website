@@ -1,0 +1,122 @@
+---
+import { Icon } from "astro-icon/components";
+
+const services = [
+  {
+    title: "Custom Software Development",
+    description: "Tailored platforms, enterprise apps, and internal tools built with modern architectures. From spec to scale.",
+    icon: "lucide:code",
+    size: "hero",
+    accent: true,
+  },
+  {
+    title: "Cloud Solutions",
+    description: "Migration, infra management, and scalable architectures on AWS, Azure, and GCP.",
+    icon: "lucide:cloud",
+    size: "sm",
+    accent: false,
+  },
+  {
+    title: "Cybersecurity",
+    description: "Audits, pen testing, compliance, and real-time threat monitoring across your stack.",
+    icon: "lucide:shield",
+    size: "sm",
+    accent: false,
+  },
+  {
+    title: "AI & Machine Learning",
+    description: "LLM integration, predictive models, computer vision, and intelligent automation.",
+    icon: "lucide:brain",
+    size: "sm",
+    accent: false,
+  },
+  {
+    title: "Mobile App Development",
+    description: "Native iOS, Android, and cross-platform apps with backend integration and clean UX.",
+    icon: "lucide:smartphone",
+    size: "sm",
+    accent: false,
+  },
+  {
+    title: "DevOps & CI/CD",
+    description: "Automated pipelines, containerization, and infrastructure-as-code for faster releases.",
+    icon: "lucide:rotate-cw",
+    size: "sm",
+    accent: false,
+  },
+  {
+    title: "Data & Analytics",
+    description: "Warehousing, real-time dashboards, ETL pipelines, and actionable business intelligence.",
+    icon: "lucide:bar-chart-3",
+    size: "sm",
+    accent: false,
+  },
+  {
+    title: "UI/UX Design",
+    description: "User research, wireframing, prototyping, and accessible interface design.",
+    icon: "lucide:palette",
+    size: "sm",
+    accent: false,
+  },
+  {
+    title: "API & Integration",
+    description: "RESTful & GraphQL APIs, third-party integrations, and microservice orchestration.",
+    icon: "lucide:link",
+    size: "sm",
+    accent: false,
+  },
+];
+---
+
+<section id="services" class="bg-navy-950 py-28 md:py-36">
+  <div class="max-w-7xl mx-auto px-6 lg:px-8">
+    <div class="max-w-3xl mb-16 reveal">
+      <p class="text-coral-500 text-sm tracking-[0.2em] uppercase font-medium mb-4">Capabilities</p>
+      <h2 class="text-4xl md:text-5xl lg:text-6xl font-bold text-white tracking-tight leading-[1.1]">
+        Everything you need to<br />
+        <span class="text-white/40">ship great software</span>
+      </h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+      {services.map((service, i) => {
+        const isHero = service.size === "hero";
+        return (
+          <div
+            class:list={[
+              "group relative rounded-2xl border border-white/[0.06] overflow-hidden transition-all duration-500 hover:border-white/[0.12]",
+              isHero ? "md:col-span-2 md:row-span-2 p-8 md:p-10" : "p-6 md:p-8",
+              service.accent ? "bg-white/[0.04]" : "bg-white/[0.02]",
+            ]}
+            class="reveal"
+            style={`animation-delay: ${i * 0.05}s`}
+          >
+            {isHero && (
+              <div class="absolute -top-20 -right-20 w-40 h-40 bg-coral-500/10 rounded-full blur-[60px]"></div>
+            )}
+            <div class="relative">
+              <div class:list={[
+                "flex items-center justify-center rounded-xl mb-4",
+                isHero ? "w-12 h-12 bg-coral-500/10" : "w-10 h-10 bg-white/5",
+              ]}>
+                <Icon name={service.icon} class:list={[isHero ? "w-6 h-6" : "w-5 h-5"]} class="text-coral-400" />
+              </div>
+              <h3 class:list={[
+                "font-bold text-white tracking-tight mb-2",
+                isHero ? "text-2xl" : "text-base",
+              ]}>
+                {service.title}
+              </h3>
+              <p class:list={[
+                "text-white/40 leading-relaxed",
+                isHero ? "text-base" : "text-sm",
+              ]}>
+                {service.description}
+              </p>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  </div>
+</section>
